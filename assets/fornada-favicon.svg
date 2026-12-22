@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>Fornada</title>
+<rect width="64" height="64" rx="16" fill="#3A1016"/>
+<path d="M14 55V28a18 18 0 0 1 36 0v27" fill="none" stroke="#C9A45C" stroke-width="2.4"/>
+<path d="M19 55V29a13 13 0 0 1 26 0v26" fill="none" stroke="#C9A45C" stroke-width="1.2" opacity=".75"/>
+<path d="M32 24v25" stroke="#C9A45C" stroke-width="1.6"/>
+<g fill="#C9A45C">
+<ellipse cx="32" cy="20" rx="3.2" ry="7"/>
+<ellipse cx="25.4" cy="29" rx="3.1" ry="7" transform="rotate(-38 25.4 29)"/>
+<ellipse cx="38.6" cy="29" rx="3.1" ry="7" transform="rotate(38 38.6 29)"/>
+<ellipse cx="25.4" cy="38" rx="3.1" ry="7" transform="rotate(-38 25.4 38)"/>
+<ellipse cx="38.6" cy="38" rx="3.1" ry="7" transform="rotate(38 38.6 38)"/>
+</g>
+</svg>
