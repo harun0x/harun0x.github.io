@@ -202,7 +202,7 @@ body.has-bar{padding-bottom:84px}
 
 <script>
 // ===== EDITE AQUI: seus dados =====
-const CONFIG = {
+let CONFIG = {
   nome: "Fornada",
   whatsapp: "5533999569738",      // só números: 55 + DDD + número
   instagram: "juliaawxc",        // sem o @
@@ -220,9 +220,9 @@ const CONFIG = {
 };
 
 // ===== EDITE AQUI: abas e categorias =====
-const TIPOS = ["Tudo", "Mais pedidos", "Doces", "Salgados", "Bebidas", "Combos"];
+let TIPOS = ["Tudo", "Mais pedidos", "Doces", "Salgados", "Bebidas", "Combos"];
 // A ordem da lista é a ordem no cardápio. "aviso" aparece embaixo do título da categoria.
-const CATEGORIAS = [
+let CATEGORIAS = [
   { nome: "Bolos" }, { nome: "Sobremesas" }, { nome: "Cafés" }, { nome: "Tapiocas" }, { nome: "Crepiocas" },
   { nome: "Sanduíches" }, { nome: "Saudáveis e proteicos" }, { nome: "Refrescos" }, { nome: "Bebidas" },
   { nome: "Drinks alcoólicos", aviso: "Venda proibida para menores de 18 anos. Beba com moderação." },
@@ -231,10 +231,10 @@ const CATEGORIAS = [
 
 // ===== EDITE AQUI: seu cardápio (preços e descrições são exemplos) =====
 // cat: uma das categorias acima | tipo: uma das abas (Doces, Salgados, Bebidas ou Combos)
-// preco: número (ou null para "Sob consulta") | mais: true mostra "Mais pedido" | novo: true mostra "Novidade"
+// preco: número (ou null para "Sob consulta") | hoje: true mostra "Hoje tem" | novo: true mostra "Novidade"
 // obs: aviso curto | foto: endereço de uma imagem | ativo: false esconde o item sem apagar
 // Os nomes dos itens não podem se repetir.
-const CARDAPIO = [
+let CARDAPIO = [
   { cat: "Bolos", tipo: "Doces", nome: "Fatia de bolo", desc: "Fatia generosa e bem recheada. Pergunte o sabor do dia.", preco: 12, hoje: true, mais: true },
   { cat: "Bolos", tipo: "Doces", nome: "Bolo nuvem", desc: "Massa fofinha com cobertura aerada de leite em pó.", preco: 14, hoje: true, mais: true, novo: true },
   { cat: "Bolos", tipo: "Doces", nome: "Bolo de pudim", desc: "O bolo e o pudim juntos em uma só fatia.", preco: 14, novo: true, obs: "Sob encomenda" },
@@ -317,7 +317,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("sheet").classList.remove("on"); });
 document.getElementById("enviar").addEventListener("click", (e) => { e.currentTarget.href = wa(mensagem()); });
 
-const cats = CATEGORIAS.map((c) => c.nome);
+let cats = CATEGORIAS.map((c) => c.nome);
 const slug = (c) => "cat-" + cats.indexOf(c);
 const ativos = () => CARDAPIO.filter((i) => i.ativo !== false);
 let termo = "", tipo = "Tudo", atual = "", vis = "";
@@ -448,6 +448,46 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
   els.forEach((el) => { el.classList.add("rv"); io.observe(el); });
 }
+
+window.FORNADA_DEFAULTS = {
+  get config() { return CONFIG; },
+  get tipos() { return TIPOS; },
+  get categorias() { return CATEGORIAS; },
+  get produtos() { return CARDAPIO; }
+};
+
+// Permite que o painel privado atualize o cardápio sem alterar o arquivo manualmente.
+window.applyFornadaMenu = (remote) => {
+  if (!remote || typeof remote !== "object") return;
+  if (remote.config) CONFIG = { ...CONFIG, ...remote.config };
+  if (Array.isArray(remote.tipos) && remote.tipos.length) TIPOS = remote.tipos;
+  if (Array.isArray(remote.categorias) && remote.categorias.length) CATEGORIAS = remote.categorias;
+  if (Array.isArray(remote.produtos)) CARDAPIO = remote.produtos;
+  cats = CATEGORIAS.map((c) => c.nome);
+  tipo = "Tudo"; termo = ""; vis = ""; atual = "";
+  document.title = CONFIG.nome + " | Cardápio";
+  document.getElementById("sobre-texto").textContent = CONFIG.sobre || "";
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = wa("Olá! Vi o site da " + CONFIG.nome + " e gostaria de fazer um pedido."); });
+  document.getElementById("tipos").innerHTML = TIPOS.map((x) => '<button type="button" data-t="' + esc(x) + '" aria-pressed="' + (x === tipo) + '">' + esc(x) + "</button>").join("");
+  document.getElementById("grid").innerHTML = CATEGORIAS.map((c) => '<section class="cat" id="' + slug(c.nome) + '"><h3>' + esc(c.nome) + "</h3>" + (c.aviso ? '<p class="nota">' + esc(c.aviso) + "</p>" : "") + '<div class="list" data-cat="' + esc(c.nome) + '"></div></section>').join("");
+  desenhar();
+  atualizarStatus();
+  aba("horario");
+  document.getElementById("ig").innerHTML = 'Siga no Instagram: <a style="color:var(--goldtext)" target="_blank" rel="noopener" href="https://instagram.com/' + esc(CONFIG.instagram || "") + '">@' + esc(CONFIG.instagram || "") + "</a>";
+  document.getElementById("rodape").textContent = "© " + new Date().getFullYear() + " " + CONFIG.nome + ". Feito à mão.";
+};
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyCE2uIqob1LXn-TJKl6AwfIqKGaU8T00Fw", authDomain: "fornada-cardapio.firebaseapp.com", projectId: "fornada-cardapio", storageBucket: "fornada-cardapio.firebasestorage.app", messagingSenderId: "1076491669063", appId: "1:1076491669063:web:b5f37f2784ce0a7c1ceb62" };
+try {
+  const db = getFirestore(initializeApp(firebaseConfig));
+  const [settings, products] = await Promise.all([getDoc(doc(db, "menus", "public")), getDocs(collection(db, "products"))]);
+  const remote = settings.exists() ? settings.data() : {};
+  remote.produtos = products.docs.map((item) => ({ id: item.id, ...item.data() })).filter((item) => item.ativo !== false);
+  if (settings.exists() || remote.produtos.length) window.applyFornadaMenu(remote);
+} catch (error) { console.info("Cardápio online indisponível; usando a versão salva no site.", error); }
 </script>
 </body>
 </html>
