@@ -220,7 +220,7 @@ const CONFIG = {
 };
 
 // ===== EDITE AQUI: abas e categorias =====
-const TIPOS = ["Tudo", "Hoje tem", "Doces", "Salgados", "Bebidas", "Combos"];
+const TIPOS = ["Tudo", "Mais pedidos", "Doces", "Salgados", "Bebidas", "Combos"];
 // A ordem da lista é a ordem no cardápio. "aviso" aparece embaixo do título da categoria.
 const CATEGORIAS = [
   { nome: "Bolos" }, { nome: "Sobremesas" }, { nome: "Cafés" }, { nome: "Tapiocas" }, { nome: "Crepiocas" },
@@ -231,18 +231,18 @@ const CATEGORIAS = [
 
 // ===== EDITE AQUI: seu cardápio (preços e descrições são exemplos) =====
 // cat: uma das categorias acima | tipo: uma das abas (Doces, Salgados, Bebidas ou Combos)
-// preco: número (ou null para "Sob consulta") | hoje: true mostra "Hoje tem" | novo: true mostra "Novidade"
+// preco: número (ou null para "Sob consulta") | mais: true mostra "Mais pedido" | novo: true mostra "Novidade"
 // obs: aviso curto | foto: endereço de uma imagem | ativo: false esconde o item sem apagar
 // Os nomes dos itens não podem se repetir.
 const CARDAPIO = [
-  { cat: "Bolos", tipo: "Doces", nome: "Fatia de bolo", desc: "Fatia generosa e bem recheada. Pergunte o sabor do dia.", preco: 12, hoje: true },
-  { cat: "Bolos", tipo: "Doces", nome: "Bolo nuvem", desc: "Massa fofinha com cobertura aerada de leite em pó.", preco: 14, hoje: true, novo: true },
+  { cat: "Bolos", tipo: "Doces", nome: "Fatia de bolo", desc: "Fatia generosa e bem recheada. Pergunte o sabor do dia.", preco: 12, hoje: true, mais: true },
+  { cat: "Bolos", tipo: "Doces", nome: "Bolo nuvem", desc: "Massa fofinha com cobertura aerada de leite em pó.", preco: 14, hoje: true, mais: true, novo: true },
   { cat: "Bolos", tipo: "Doces", nome: "Bolo de pudim", desc: "O bolo e o pudim juntos em uma só fatia.", preco: 14, novo: true, obs: "Sob encomenda" },
-  { cat: "Sobremesas", tipo: "Doces", nome: "Brownie", desc: "Macio por dentro e intenso de chocolate.", preco: 9, hoje: true },
+  { cat: "Sobremesas", tipo: "Doces", nome: "Brownie", desc: "Macio por dentro e intenso de chocolate.", preco: 9, hoje: true, mais: true },
   { cat: "Sobremesas", tipo: "Doces", nome: "Bem-casado", desc: "Delicado, com recheio cremoso.", preco: 6, hoje: true },
   { cat: "Sobremesas", tipo: "Doces", nome: "Morango cravejado", desc: "Morango com brigadeiro cremoso e calda crocante.", preco: null, novo: true, obs: "Sob encomenda" },
   { cat: "Cafés", tipo: "Bebidas", nome: "Espresso", desc: "Curto, intenso e encorpado.", preco: 6 },
-  { cat: "Cafés", tipo: "Bebidas", nome: "Cappuccino", desc: "Espresso com leite vaporizado e espuma cremosa.", preco: 11 },
+  { cat: "Cafés", tipo: "Bebidas", nome: "Cappuccino", desc: "Espresso com leite vaporizado e espuma cremosa.", preco: 11, mais: true },
   { cat: "Cafés", tipo: "Bebidas", nome: "Café gelado", desc: "Espresso com gelo e leite, para os dias quentes.", preco: 12 },
   { cat: "Tapiocas", tipo: "Salgados", nome: "Tapioca de queijo e presunto", desc: "Goma na hora, recheada e derretidinha.", preco: 14 },
   { cat: "Tapiocas", tipo: "Salgados", nome: "Tapioca de frango com requeijão", desc: "Frango desfiado com requeijão cremoso.", preco: 16 },
@@ -250,7 +250,7 @@ const CARDAPIO = [
   { cat: "Crepiocas", tipo: "Salgados", nome: "Crepioca de queijo", desc: "Massa leve de ovo e goma com queijo.", preco: 15 },
   { cat: "Crepiocas", tipo: "Salgados", nome: "Crepioca de frango", desc: "Recheio de frango desfiado temperadinho.", preco: 17 },
   { cat: "Crepiocas", tipo: "Doces", nome: "Crepioca de banana com canela", desc: "Banana caramelizada e canela.", preco: 14 },
-  { cat: "Sanduíches", tipo: "Salgados", nome: "Croissant de queijo e presunto", desc: "Folhado amanteigado, recheado na hora.", preco: 16 },
+  { cat: "Sanduíches", tipo: "Salgados", nome: "Croissant de queijo e presunto", desc: "Folhado amanteigado, recheado na hora.", preco: 16, mais: true },
   { cat: "Sanduíches", tipo: "Salgados", nome: "Sanduíche natural", desc: "Pão macio, frango, cenoura e alface.", preco: 15 },
   { cat: "Sanduíches", tipo: "Salgados", nome: "Sanduíche no pão artesanal", desc: "Queijo, peito de peru e folhas frescas.", preco: 18 },
   { cat: "Saudáveis e proteicos", tipo: "Doces", nome: "Bolo fit de cenoura", desc: "Sem açúcar refinado, fofinho e leve.", preco: 10 },
@@ -265,8 +265,8 @@ const CARDAPIO = [
   { cat: "Drinks alcoólicos", tipo: "Bebidas", nome: "Caipirinha", desc: "Limão, açúcar e cachaça.", preco: 18 },
   { cat: "Drinks alcoólicos", tipo: "Bebidas", nome: "Gin tônica", desc: "Gin, água tônica e uma rodela de limão.", preco: 24 },
   { cat: "Drinks alcoólicos", tipo: "Bebidas", nome: "Espresso martini", desc: "Espresso, vodca e licor de café.", preco: 28 },
-  { cat: "Combos", tipo: "Combos", nome: "Café com fatia de bolo", desc: "Um café à sua escolha e uma fatia do dia.", preco: 18 },
-  { cat: "Combos", tipo: "Combos", nome: "Combo lanche", desc: "Sanduíche natural e suco natural.", preco: 24 },
+  { cat: "Combos", tipo: "Combos", nome: "Café com fatia de bolo", desc: "Um café à sua escolha e uma fatia do dia.", preco: 18, mais: true },
+  { cat: "Combos", tipo: "Combos", nome: "Combo lanche", desc: "Sanduíche natural e suco natural.", preco: 24, mais: true },
   { cat: "Combos", tipo: "Combos", nome: "Caixa degustação", desc: "Brownie, bem-casado e uma fatia de bolo.", preco: 26 }
 ];
 // ===== daqui para baixo não precisa mexer =====
@@ -322,7 +322,7 @@ const slug = (c) => "cat-" + cats.indexOf(c);
 const ativos = () => CARDAPIO.filter((i) => i.ativo !== false);
 let termo = "", tipo = "Tudo", atual = "", vis = "";
 const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const casa = (i) => (tipo === "Tudo" || (tipo === "Hoje tem" ? i.hoje : i.tipo === tipo)) && (!termo || norm(i.nome + " " + i.desc + " " + i.cat).includes(norm(termo)));
+const casa = (i) => (tipo === "Tudo" || (tipo === "Mais pedidos" ? i.mais : i.tipo === tipo)) && (!termo || norm(i.nome + " " + i.desc + " " + i.cat).includes(norm(termo)));
 
 document.getElementById("tipos").innerHTML = TIPOS.map((x) => '<button type="button" data-t="' + esc(x) + '" aria-pressed="' + (x === tipo) + '">' + esc(x) + "</button>").join("");
 document.getElementById("grid").innerHTML = CATEGORIAS.map((c) => '<section class="cat" id="' + slug(c.nome) + '"><h3>' + esc(c.nome) + "</h3>" + (c.aviso ? '<p class="nota">' + esc(c.aviso) + "</p>" : "") + '<div class="list" data-cat="' + esc(c.nome) + '"></div></section>').join("");
@@ -350,7 +350,7 @@ function desenhar() {
     el.parentElement.hidden = !achados.length;
     el.innerHTML = achados.map((i) => {
       const foto = i.foto ? '<img src="' + esc(i.foto) + '" alt="' + esc(i.nome) + '">' : MARK;
-      const tags = (i.hoje ? '<span class="tag">Hoje tem</span>' : "") + (i.novo ? '<span class="tag">Novidade</span>' : "") + (i.obs ? '<span class="tag">' + esc(i.obs) + "</span>" : "");
+      const tags = (i.mais ? '<span class="tag">Mais pedido</span>' : "") + (i.novo ? '<span class="tag">Novidade</span>' : "") + (i.obs ? '<span class="tag">' + esc(i.obs) + "</span>" : "");
       return '<article class="item"><div class="thumb">' + foto + '</div><div class="txt"><h4>' + esc(i.nome) + '</h4><div class="tags">' + tags + "</div><p>" + esc(i.desc) + '</p><div class="row"><span class="price">' + brl(i.preco) + "</span>" + ctrl(i) + "</div></div></article>";
     }).join("");
   });
