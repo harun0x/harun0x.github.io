@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fornada | Cardápio</title>
+<meta name="claude:search" content="Site da Fornada, doces, cafés e lanches artesanais feitos à mão. Mostra o cardápio com preços, como pedir pelo WhatsApp, horários e contato. Visual elegante em vinho, dourado e marfim, parecido com site de confeitaria ou cafeteria.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--bg:#F7F1E6;--surface:#FFFBF3;--text:#3A1016;--muted:#6B4A4A;--gold:#C9A45C;--goldtext:#7A5A22;--btn:#3A1016;--onbtn:#F7F1E6;--line:#E3D3AE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A0B10;--surface:#3A1016;--text:#F7F1E6;--muted:#CDB9A8;--goldtext:#C9A45C;--btn:#C9A45C;--onbtn:#2A0B10;--line:#5A2A30}}
+:root[data-theme="dark"]{--bg:#2A0B10;--surface:#3A1016;--text:#F7F1E6;--muted:#CDB9A8;--goldtext:#C9A45C;--btn:#C9A45C;--onbtn:#2A0B10;--line:#5A2A30}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Jost,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;letter-spacing:.2em}
+.m{color:var(--gold);display:block}
+nav a{color:var(--text);text-decoration:none;margin-left:22px;font-size:16px}
+nav a:hover{color:var(--goldtext)}
+.hero{text-align:center;padding:64px 0 96px}
+.hero h1{font-size:clamp(44px,8vw,88px);max-width:12em;margin:20px auto 0}
+.hero p{max-width:34em;margin:22px auto 34px;color:var(--muted);font-size:19px}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;border:1px solid var(--btn);background:var(--btn);color:var(--onbtn);text-decoration:none;font-weight:500;margin:6px}
+.btn.alt{background:transparent;color:var(--text);border-color:var(--gold)}
+h2{font-size:clamp(34px,5vw,52px);text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--muted);margin:0 auto 36px;max-width:32em}
+.tags{display:flex;gap:8px;margin-bottom:8px;min-height:24px}
+.tag{font-size:13px;border:1px solid var(--gold);color:var(--goldtext);border-radius:999px;padding:1px 12px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px}
+.row a{color:var(--goldtext);font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold)}
+.alt-bg{background:var(--surface);border-block:1px solid var(--line)}
+.about{max-width:40em;margin:0 auto;text-align:center;font-size:19px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;text-align:center}
+.n{width:52px;height:52px;margin:0 auto 14px;border:1px solid var(--gold);border-radius:999px 999px 0 0;display:grid;place-items:center;font:600 24px "Cormorant Garamond",serif;color:var(--goldtext)}
+.steps p{margin:6px 0 0;color:var(--muted)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;text-align:center}
+.info h3{font-size:26px;margin-bottom:6px}
+.info p{margin:0;color:var(--muted)}
+footer{text-align:center;padding:48px 0 56px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+footer .brand{justify-content:center;margin-bottom:10px}
+@media (max-width:600px){nav a:not(.keep){display:none}nav a{margin-left:14px}section{padding:64px 0}.brand{font-size:21px;letter-spacing:.14em;gap:8px}.hero{padding:40px 0 72px}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+[hidden]{display:none!important}
+.tipos{display:flex;gap:10px;overflow-x:auto;margin-bottom:22px;scrollbar-width:none}
+.tipos::-webkit-scrollbar{display:none}
+.tipos button:first-child{margin-left:auto}.tipos button:last-child{margin-right:auto}
+.ic.wide{width:auto;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:8px;font:inherit;font-size:15px}
+.nota{margin:0 0 6px;color:var(--goldtext);font-size:15px}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.catgrid button{font:inherit;text-align:left;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 6px 6px;padding:14px 16px;cursor:pointer}
+.catgrid small{display:block;color:var(--muted)}
+.catgrid button:disabled{opacity:.45;cursor:default}
+.bar2{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;margin-bottom:8px;background:var(--surface);border-bottom:1px solid var(--line)}
+.cats{position:relative;flex:1;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.ic{flex:none;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);font-size:22px;cursor:pointer}
+.busca{flex:1;display:flex;align-items:center;gap:8px}
+.busca input{flex:1;min-width:0;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--gold);border-radius:999px;padding:10px 18px}
+.vazio{text-align:center;color:var(--muted);padding:40px 0}
+.status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--gold);border-radius:999px;padding:6px 16px;font-size:15px}
+.status i{width:9px;height:9px;border-radius:50%;background:#B4553D}
+.status.on i{background:#3E9B5F}
+.itabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.itabs button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 22px;cursor:pointer}
+.itabs button[aria-selected="true"]{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+.painel{max-width:560px;margin:0 auto;text-align:center;color:var(--muted)}
+.hrs{list-style:none;margin:0;padding:0;text-align:left}
+.hrs li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hrs .hj{font-weight:500;color:var(--goldtext)}
+.pays{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:18px}
+.pay{border:1px solid var(--gold);border-radius:26px 26px 12px 12px;padding:14px 26px;background:var(--surface);color:var(--text);font:600 22px "Cormorant Garamond",serif}
+.cats::-webkit-scrollbar{display:none}
+.cats button,.tipos button{flex:none;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 22px;cursor:pointer;white-space:nowrap}
+.cats button[aria-pressed="true"],.tipos button[aria-pressed="true"]{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+.cat h3{font-size:38px;margin:36px 0 6px}
+.list{display:grid;grid-template-columns:1fr}
+@media (min-width:900px){.list{grid-template-columns:1fr 1fr;column-gap:48px}}
+.item{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.thumb{flex:0 0 104px;height:130px;border-radius:52px 52px 10px 10px;background:var(--line);display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb svg{width:44px;height:53px}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.txt h4{font:600 26px/1.15 "Cormorant Garamond",Georgia,serif;margin:0}
+.txt p{margin:4px 0 10px;color:var(--muted);font-size:15px;line-height:1.5;flex:1}
+.txt .tags{margin:4px 0 0;min-height:0}
+@media (max-width:600px){.item{gap:14px}.thumb{flex-basis:92px;height:116px;border-radius:46px 46px 10px 10px}.txt h4{font-size:24px}}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:1px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;z-index:-1}
+.hero::before{width:min(100%,760px);height:560px;top:10px;opacity:.35}
+.hero::after{width:min(82%,600px);height:470px;top:56px;opacity:.55}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.add{font:inherit;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--text);border-radius:999px;padding:7px 20px;font-weight:500}
+.add:hover{background:var(--btn);color:var(--onbtn)}
+.step{display:flex;align-items:center;border:1px solid var(--gold);border-radius:999px}
+.step button{width:38px;height:38px;border:0;background:transparent;color:var(--text);font-size:22px;cursor:pointer}
+.step span{min-width:22px;text-align:center;font-weight:500}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--gold)}
+.bar.on{display:flex}
+body.has-bar{padding-bottom:84px}
+.sheet{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:rgba(20,5,8,.62)}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:540px;max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--gold);border-radius:24px 24px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 200 240"><path d="M30 230V100a70 70 0 0 1 140 0v130Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M41 219V100a59 59 0 0 1 118 0v119Z" fill="none" stroke="currentColor" stroke-width="1.2"/><g fill="currentColor"><rect x="98.5" y="80" width="3" height="125"/><ellipse cx="100" cy="70" rx="7" ry="17"/><ellipse cx="86" cy="100" rx="7" ry="17" transform="rotate(-38 86 100)"/><ellipse cx="114" cy="100" rx="7" ry="17" transform="rotate(38 114 100)"/><ellipse cx="86" cy="123" rx="7" ry="17" transform="rotate(-38 86 123)"/><ellipse cx="114" cy="123" rx="7" ry="17" transform="rotate(38 114 123)"/><ellipse cx="86" cy="146" rx="7" ry="17" transform="rotate(-38 86 146)"/><ellipse cx="114" cy="146" rx="7" ry="17" transform="rotate(38 114 146)"/><ellipse cx="86" cy="169" rx="7" ry="17" transform="rotate(-38 86 169)"/><ellipse cx="114" cy="169" rx="7" ry="17" transform="rotate(38 114 169)"/></g></symbol></svg>
+
+<div class="wrap">
+<header>
+  <a class="brand" href="#topo" id="topo"><svg class="m" width="34" height="41" aria-hidden="true"><use href="#mk"/></svg>FORNADA</a>
+  <nav><a class="keep" href="#cardapio">Cardápio</a><a href="#sobre">Sobre</a><a href="#como-pedir">Como pedir</a><a class="keep" href="#contato">Informações</a></nav>
+</header>
+
+<div class="hero">
+  <svg class="m" style="margin:0 auto" width="92" height="110" aria-hidden="true"><use href="#mk"/></svg>
+  <h1>Feito à mão, do nosso forno para a sua mesa.</h1>
+  <p>Do doce ao salgado, tudo feito à mão. Escolha no cardápio e peça pelo WhatsApp.</p>
+  <div style="margin-bottom:26px"><span class="status" data-status></span></div>
+  <a class="btn" href="#cardapio">Ver cardápio</a><a class="btn alt" data-wa href="#">Pedir no WhatsApp</a>
+</div>
+</div>
+
+<section id="cardapio" class="alt-bg"><div class="wrap">
+  <h2>Cardápio</h2>
+  <p class="sub">Tudo feito em pequenas quantidades. Pergunte o que saiu do forno hoje.</p>
+  <p class="sub" style="margin-top:-18px"><span class="status" data-status></span></p>
+  <div class="tipos" id="tipos"></div>
+  <div class="bar2" id="bar2">
+    <button type="button" class="ic" id="lupa" aria-label="Pesquisar no cardápio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <div class="cats" id="tabs"></div>
+    <button type="button" class="ic wide" id="todas" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Todas</span></button>
+    <div class="busca" id="busca" hidden><input id="q" type="search" placeholder="Pesquisar no cardápio" aria-label="Pesquisar no cardápio"><button type="button" class="ic" id="xq" aria-label="Fechar pesquisa">×</button></div>
+  </div>
+  <div id="grid"></div>
+  <p class="vazio" id="vazio" hidden>Nenhum doce encontrado. Tente outra palavra.</p>
+</div></section>
+
+<section id="sobre"><div class="wrap">
+  <h2>Nossa história</h2>
+  <p class="about" id="sobre-texto"></p>
+</div></section>
+
+<section id="como-pedir" class="alt-bg"><div class="wrap">
+  <h2>Como pedir</h2>
+  <p class="sub">Simples, do jeito que você já conhece.</p>
+  <div class="steps">
+    <div><div class="n">1</div><h3>Escolha</h3><p>Veja o cardápio e separe seus favoritos.</p></div>
+    <div><div class="n">2</div><h3>Chame</h3><p>Mande uma mensagem no WhatsApp com o seu pedido.</p></div>
+    <div><div class="n">3</div><h3>Receba</h3><p>Retire na hora ou receba em casa.</p></div>
+  </div>
+</div></section>
+
+<section id="contato"><div class="wrap">
+  <h2>Informações</h2>
+  <p class="sub">Encomendas maiores? Avise com antecedência.</p>
+  <div class="itabs" role="tablist"><button type="button" role="tab" data-t="horario">Horário</button><button type="button" role="tab" data-t="pagto">Pagamento</button><button type="button" role="tab" data-t="end">Endereço</button></div>
+  <div class="painel" id="painel" role="tabpanel"></div>
+  <p style="text-align:center;margin-top:28px" id="ig"></p>
+  <p style="text-align:center;margin-top:40px"><a class="btn" data-wa href="#">Chamar no WhatsApp</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="brand"><svg class="m" width="28" height="34" aria-hidden="true"><use href="#mk"/></svg>FORNADA</div>
+  <div id="rodape"></div>
+</div></footer>
+
+<div class="bar" id="bar"><strong id="bar-txt"></strong><button class="btn" id="abrir" type="button" style="margin:0">Ver meu pedido</button></div>
+<div class="sheet" id="sheetc" role="dialog" aria-modal="true" aria-label="Categorias"><div class="panel">
+  <div class="row"><h3 style="font-size:34px">Categorias</h3><button type="button" id="fecharc" class="add">Fechar</button></div>
+  <div class="catgrid" id="catgrid"></div>
+</div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Meu pedido"><div class="panel">
+  <div class="row"><h3 style="font-size:34px">Meu pedido</h3><button type="button" id="fechar" class="add">Fechar</button></div>
+  <div id="lista"></div>
+  <p class="price" id="total" style="margin:16px 0"></p>
+  <p class="vazio" id="aviso" hidden style="padding:0 0 14px;text-align:left">Estamos fechados agora. Você pode enviar o pedido e respondemos quando abrirmos.</p>
+  <input id="obs" placeholder="Observações: horário, endereço de entrega..." style="width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);margin-bottom:16px">
+  <a class="btn" id="enviar" target="_blank" rel="noopener" href="#" style="display:block;text-align:center;margin:0">Enviar pelo WhatsApp</a>
+</div></div>
+
+<script>
+// ===== EDITE AQUI: seus dados =====
+const CONFIG = {
+  nome: "Fornada",
+  whatsapp: "5533999569738",      // só números: 55 + DDD + número
+  instagram: "juliaawxc",        // sem o @
+  fuso: "America/Sao_Paulo",
+  // Horário de abre e fecha ("HH:MM"). Use null para dia fechado. Pode fechar depois da meia-noite, ex.: ["18:00", "02:00"]
+  horarios: {
+    segunda: ["08:00", "19:00"], terça: ["08:00", "19:00"], quarta: ["08:00", "19:00"], quinta: ["08:00", "19:00"],
+    sexta: ["08:00", "19:00"], sábado: ["08:00", "19:00"], domingo: ["null", "null"]
+  },
+  pagamentos: ["Pix", "Cartão de crédito", "Nubank", "Dinheiro"],
+  mapa: "",                       // link do Google Maps (opcional)
+  entrega: "Retirada e entrega na cidade",
+  endereco: "",                   // deixe vazio para esconder
+  sobre: "A Fornada nasceu na cozinha de casa, de receitas feitas à mão e da vontade de trazer para a cidade sabores que ainda não existiam por aqui. Cada fornada sai em pequenas quantidades, sempre fresquinha, feita com calma e com carinho."
+};
+
+// ===== EDITE AQUI: abas e categorias =====
+const TIPOS = ["Tudo", "Hoje tem", "Doces", "Salgados", "Bebidas", "Combos"];
+// A ordem da lista é a ordem no cardápio. "aviso" aparece embaixo do título da categoria.
+const CATEGORIAS = [
+  { nome: "Bolos" }, { nome: "Sobremesas" }, { nome: "Cafés" }, { nome: "Tapiocas" }, { nome: "Crepiocas" },
+  { nome: "Sanduíches" }, { nome: "Saudáveis e proteicos" }, { nome: "Refrescos" }, { nome: "Bebidas" },
+  { nome: "Drinks alcoólicos", aviso: "Venda proibida para menores de 18 anos. Beba com moderação." },
+  { nome: "Combos" }
+];
+
+// ===== EDITE AQUI: seu cardápio (preços e descrições são exemplos) =====
+// cat: uma das categorias acima | tipo: uma das abas (Doces, Salgados, Bebidas ou Combos)
+// preco: número (ou null para "Sob consulta") | hoje: true mostra "Hoje tem" | novo: true mostra "Novidade"
+// obs: aviso curto | foto: endereço de uma imagem | ativo: false esconde o item sem apagar
+// Os nomes dos itens não podem se repetir.
+const CARDAPIO = [
+  { cat: "Bolos", tipo: "Doces", nome: "Fatia de bolo", desc: "Fatia generosa e bem recheada. Pergunte o sabor do dia.", preco: 12, hoje: true },
+  { cat: "Bolos", tipo: "Doces", nome: "Bolo nuvem", desc: "Massa fofinha com cobertura aerada de leite em pó.", preco: 14, hoje: true, novo: true },
+  { cat: "Bolos", tipo: "Doces", nome: "Bolo de pudim", desc: "O bolo e o pudim juntos em uma só fatia.", preco: 14, novo: true, obs: "Sob encomenda" },
+  { cat: "Sobremesas", tipo: "Doces", nome: "Brownie", desc: "Macio por dentro e intenso de chocolate.", preco: 9, hoje: true },
+  { cat: "Sobremesas", tipo: "Doces", nome: "Bem-casado", desc: "Delicado, com recheio cremoso.", preco: 6, hoje: true },
+  { cat: "Sobremesas", tipo: "Doces", nome: "Morango cravejado", desc: "Morango com brigadeiro cremoso e calda crocante.", preco: null, novo: true, obs: "Sob encomenda" },
+  { cat: "Cafés", tipo: "Bebidas", nome: "Espresso", desc: "Curto, intenso e encorpado.", preco: 6 },
+  { cat: "Cafés", tipo: "Bebidas", nome: "Cappuccino", desc: "Espresso com leite vaporizado e espuma cremosa.", preco: 11 },
+  { cat: "Cafés", tipo: "Bebidas", nome: "Café gelado", desc: "Espresso com gelo e leite, para os dias quentes.", preco: 12 },
+  { cat: "Tapiocas", tipo: "Salgados", nome: "Tapioca de queijo e presunto", desc: "Goma na hora, recheada e derretidinha.", preco: 14 },
+  { cat: "Tapiocas", tipo: "Salgados", nome: "Tapioca de frango com requeijão", desc: "Frango desfiado com requeijão cremoso.", preco: 16 },
+  { cat: "Tapiocas", tipo: "Doces", nome: "Tapioca de coco com leite condensado", desc: "Clássica, doce e crocante por fora.", preco: 13 },
+  { cat: "Crepiocas", tipo: "Salgados", nome: "Crepioca de queijo", desc: "Massa leve de ovo e goma com queijo.", preco: 15 },
+  { cat: "Crepiocas", tipo: "Salgados", nome: "Crepioca de frango", desc: "Recheio de frango desfiado temperadinho.", preco: 17 },
+  { cat: "Crepiocas", tipo: "Doces", nome: "Crepioca de banana com canela", desc: "Banana caramelizada e canela.", preco: 14 },
+  { cat: "Sanduíches", tipo: "Salgados", nome: "Croissant de queijo e presunto", desc: "Folhado amanteigado, recheado na hora.", preco: 16 },
+  { cat: "Sanduíches", tipo: "Salgados", nome: "Sanduíche natural", desc: "Pão macio, frango, cenoura e alface.", preco: 15 },
+  { cat: "Sanduíches", tipo: "Salgados", nome: "Sanduíche no pão artesanal", desc: "Queijo, peito de peru e folhas frescas.", preco: 18 },
+  { cat: "Saudáveis e proteicos", tipo: "Doces", nome: "Bolo fit de cenoura", desc: "Sem açúcar refinado, fofinho e leve.", preco: 10 },
+  { cat: "Saudáveis e proteicos", tipo: "Doces", nome: "Iogurte com granola e frutas", desc: "Iogurte natural, granola e frutas da estação.", preco: 14 },
+  { cat: "Saudáveis e proteicos", tipo: "Salgados", nome: "Crepioca proteica de frango", desc: "Mais proteína, com frango e ovos.", preco: 18 },
+  { cat: "Refrescos", tipo: "Bebidas", nome: "Suco natural", desc: "Feito na hora. Pergunte o sabor do dia.", preco: 10 },
+  { cat: "Refrescos", tipo: "Bebidas", nome: "Limonada", desc: "Limão espremido, gelo e um toque de hortelã.", preco: 10 },
+  { cat: "Refrescos", tipo: "Bebidas", nome: "Chá gelado", desc: "Chá preparado com frutas, bem gelado.", preco: 8 },
+  { cat: "Bebidas", tipo: "Bebidas", nome: "Água mineral", desc: "Sem gás, 500 ml.", preco: 4 },
+  { cat: "Bebidas", tipo: "Bebidas", nome: "Água com gás", desc: "500 ml.", preco: 5 },
+  { cat: "Bebidas", tipo: "Bebidas", nome: "Refrigerante", desc: "Lata 350 ml.", preco: 6 },
+  { cat: "Drinks alcoólicos", tipo: "Bebidas", nome: "Caipirinha", desc: "Limão, açúcar e cachaça.", preco: 18 },
+  { cat: "Drinks alcoólicos", tipo: "Bebidas", nome: "Gin tônica", desc: "Gin, água tônica e uma rodela de limão.", preco: 24 },
+  { cat: "Drinks alcoólicos", tipo: "Bebidas", nome: "Espresso martini", desc: "Espresso, vodca e licor de café.", preco: 28 },
+  { cat: "Combos", tipo: "Combos", nome: "Café com fatia de bolo", desc: "Um café à sua escolha e uma fatia do dia.", preco: 18 },
+  { cat: "Combos", tipo: "Combos", nome: "Combo lanche", desc: "Sanduíche natural e suco natural.", preco: 24 },
+  { cat: "Combos", tipo: "Combos", nome: "Caixa degustação", desc: "Brownie, bem-casado e uma fatia de bolo.", preco: 26 }
+];
+// ===== daqui para baixo não precisa mexer =====
+
+const wa = (msg) => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+const brl = (v) => v == null ? "Sob consulta" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const MARK = '<svg class="m" width="56" height="67" aria-hidden="true"><use href="#mk"/></svg>';
+
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  a.href = wa("Olá! Vi o site da " + CONFIG.nome + " e gostaria de fazer um pedido.");
+  a.target = "_blank"; a.rel = "noopener";
+});
+document.title = CONFIG.nome + " | Cardápio";
+document.getElementById("sobre-texto").textContent = CONFIG.sobre;
+
+const cart = {};
+const NL = String.fromCharCode(10);
+const qtd = () => Object.values(cart).reduce((a, b) => a + b, 0);
+const total = () => CARDAPIO.reduce((s, i) => s + (cart[i.nome] || 0) * (i.preco || 0), 0);
+function ctrl(i) {
+  const q = cart[i.nome] || 0, n = esc(i.nome);
+  if (!q) return '<button type="button" class="add" data-d="1" data-n="' + n + '">Adicionar</button>';
+  return '<div class="step"><button type="button" data-d="-1" data-n="' + n + '" aria-label="Diminuir">−</button><span>' + q + '</span><button type="button" data-d="1" data-n="' + n + '" aria-label="Aumentar">+</button></div>';
+}
+function mensagem() {
+  const itens = CARDAPIO.filter((i) => cart[i.nome]);
+  const obs = document.getElementById("obs").value.trim();
+  const sob = itens.some((i) => i.preco == null);
+  return "Olá! Gostaria de fazer este pedido:" + NL + itens.map((i) => cart[i.nome] + "x " + i.nome).join(NL) + NL + "Total: " + brl(total()) + (sob ? " (mais itens sob consulta)" : "") + (obs ? NL + "Obs.: " + obs : "");
+}
+function atualizar() {
+  const n = qtd(), itens = CARDAPIO.filter((i) => cart[i.nome]);
+  document.getElementById("bar").classList.toggle("on", n > 0);
+  document.body.classList.toggle("has-bar", n > 0);
+  document.getElementById("bar-txt").textContent = n + (n === 1 ? " item" : " itens") + (total() ? ", " + brl(total()) : "");
+  document.getElementById("lista").innerHTML = itens.map((i) => '<div class="line"><div><strong>' + esc(i.nome) + "</strong><br><small>" + brl(i.preco) + "</small></div>" + ctrl(i) + "</div>").join("");
+  document.getElementById("total").textContent = "Total: " + brl(total());
+  if (!n) document.getElementById("sheet").classList.remove("on");
+  desenhar();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-d]");
+  if (b) { const n = b.dataset.n; cart[n] = Math.max(0, (cart[n] || 0) + Number(b.dataset.d)); if (!cart[n]) delete cart[n]; atualizar(); return; }
+  if (e.target.closest("#abrir")) document.getElementById("sheet").classList.add("on");
+  if (e.target.closest("#fechar") || e.target.id === "sheet") document.getElementById("sheet").classList.remove("on");
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("sheet").classList.remove("on"); });
+document.getElementById("enviar").addEventListener("click", (e) => { e.currentTarget.href = wa(mensagem()); });
+
+const cats = CATEGORIAS.map((c) => c.nome);
+const slug = (c) => "cat-" + cats.indexOf(c);
+const ativos = () => CARDAPIO.filter((i) => i.ativo !== false);
+let termo = "", tipo = "Tudo", atual = "", vis = "";
+const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const casa = (i) => (tipo === "Tudo" || (tipo === "Hoje tem" ? i.hoje : i.tipo === tipo)) && (!termo || norm(i.nome + " " + i.desc + " " + i.cat).includes(norm(termo)));
+
+document.getElementById("tipos").innerHTML = TIPOS.map((x) => '<button type="button" data-t="' + esc(x) + '" aria-pressed="' + (x === tipo) + '">' + esc(x) + "</button>").join("");
+document.getElementById("grid").innerHTML = CATEGORIAS.map((c) => '<section class="cat" id="' + slug(c.nome) + '"><h3>' + esc(c.nome) + "</h3>" + (c.aviso ? '<p class="nota">' + esc(c.aviso) + "</p>" : "") + '<div class="list" data-cat="' + esc(c.nome) + '"></div></section>').join("");
+
+function marcar(c) {
+  atual = c;
+  const bar = document.getElementById("tabs");
+  bar.querySelectorAll("button").forEach((b) => {
+    const on = b.dataset.c === c;
+    b.setAttribute("aria-pressed", on);
+    if (on) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+  });
+}
+function chips() {
+  const v = [...document.querySelectorAll(".cat")].filter((s) => !s.hidden).map((s) => s.querySelector("h3").textContent);
+  document.getElementById("vazio").hidden = v.length > 0;
+  if (v.join("|") === vis) return;
+  vis = v.join("|");
+  document.getElementById("tabs").innerHTML = v.map((c) => '<button type="button" data-c="' + esc(c) + '">' + esc(c) + "</button>").join("");
+  marcar(v.includes(atual) ? atual : v[0] || "");
+}
+function desenhar() {
+  document.querySelectorAll(".list").forEach((el) => {
+    const achados = ativos().filter((i) => i.cat === el.dataset.cat && casa(i));
+    el.parentElement.hidden = !achados.length;
+    el.innerHTML = achados.map((i) => {
+      const foto = i.foto ? '<img src="' + esc(i.foto) + '" alt="' + esc(i.nome) + '">' : MARK;
+      const tags = (i.hoje ? '<span class="tag">Hoje tem</span>' : "") + (i.novo ? '<span class="tag">Novidade</span>' : "") + (i.obs ? '<span class="tag">' + esc(i.obs) + "</span>" : "");
+      return '<article class="item"><div class="thumb">' + foto + '</div><div class="txt"><h4>' + esc(i.nome) + '</h4><div class="tags">' + tags + "</div><p>" + esc(i.desc) + '</p><div class="row"><span class="price">' + brl(i.preco) + "</span>" + ctrl(i) + "</div></div></article>";
+    }).join("");
+  });
+  chips();
+}
+desenhar();
+
+const irPara = (c) => { const s = document.getElementById(slug(c)); if (s && !s.hidden) s.scrollIntoView({ behavior: "smooth", block: "start" }); };
+document.getElementById("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) irPara(b.dataset.c); });
+function escolherTipo(x) {
+  tipo = x;
+  document.querySelectorAll("#tipos button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === x));
+  desenhar();
+}
+document.getElementById("tipos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) escolherTipo(b.dataset.t); });
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcar(e.target.querySelector("h3").textContent); }), { rootMargin: "-30% 0px -60% 0px" });
+  document.querySelectorAll(".cat").forEach((s) => spy.observe(s));
+}
+
+const bus = document.getElementById("busca"), cx = document.getElementById("q");
+function pesquisar(abrir) {
+  bus.hidden = !abrir;
+  ["tabs", "lupa", "todas"].forEach((id) => { document.getElementById(id).hidden = abrir; });
+  if (abrir) cx.focus(); else { cx.value = ""; termo = ""; desenhar(); }
+}
+document.getElementById("lupa").addEventListener("click", () => pesquisar(true));
+document.getElementById("xq").addEventListener("click", () => pesquisar(false));
+cx.addEventListener("input", () => { termo = cx.value.trim(); desenhar(); });
+
+const sc = document.getElementById("sheetc");
+document.getElementById("todas").addEventListener("click", () => {
+  document.getElementById("catgrid").innerHTML = CATEGORIAS.map((c) => {
+    const n = ativos().filter((i) => i.cat === c.nome).length;
+    return '<button type="button" data-c="' + esc(c.nome) + '"' + (n ? "" : " disabled") + ">" + esc(c.nome) + "<small>" + (n ? n + (n === 1 ? " item" : " itens") : "em breve") + "</small></button>";
+  }).join("");
+  sc.classList.add("on");
+});
+document.getElementById("catgrid").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  sc.classList.remove("on");
+  if (!bus.hidden) pesquisar(false);
+  escolherTipo("Tudo");
+  irPara(b.dataset.c);
+});
+sc.addEventListener("click", (e) => { if (e.target === sc || e.target.closest("#fecharc")) sc.classList.remove("on"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") sc.classList.remove("on"); });
+
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const toMin = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
+const fmt = (m) => { const h = Math.floor(m / 60) % 24, mm = m % 60; return h + "h" + (mm ? String(mm).padStart(2, "0") : ""); };
+function agora() {
+  const p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.fuso, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; });
+  return { d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), m: Number(p.hour) * 60 + Number(p.minute) };
+}
+function janela(d) {
+  const h = CONFIG.horarios[DIAS[d]]; if (!h) return null;
+  const a = toMin(h[0]), b = toMin(h[1]);
+  return { a, b: b <= a ? b + 1440 : b };
+}
+function situacao() {
+  const { d, m } = agora(), ontem = janela((d + 6) % 7), hoje = janela(d);
+  if (ontem && ontem.b > 1440 && m < ontem.b - 1440) return { aberto: true, ate: ontem.b - 1440 };
+  if (hoje && m >= hoje.a && m < hoje.b) return { aberto: true, ate: hoje.b };
+  if (hoje && m < hoje.a) return { aberto: false, dia: "hoje", h: hoje.a };
+  for (let k = 1; k <= 7; k++) { const w = janela((d + k) % 7); if (w) { const n = DIAS[(d + k) % 7]; return { aberto: false, dia: k === 1 ? "amanhã" : (n === "sábado" || n === "domingo" ? "no " : "na ") + n, h: w.a }; } }
+  return { aberto: false };
+}
+function atualizarStatus() {
+  const s = situacao();
+  const txt = s.aberto ? "Aberto agora, até as " + fmt(s.ate) : "Fechado agora" + (s.dia ? ", abre " + s.dia + " às " + fmt(s.h) : "");
+  document.querySelectorAll("[data-status]").forEach((el) => { el.className = "status" + (s.aberto ? " on" : ""); el.innerHTML = "<i></i>" + txt; });
+  document.getElementById("aviso").hidden = s.aberto;
+}
+atualizarStatus(); setInterval(atualizarStatus, 30000);
+
+function aba(t) {
+  const hj = agora().d;
+  const abas = {
+    horario: () => '<ul class="hrs">' + [1, 2, 3, 4, 5, 6, 0].map((d) => { const w = janela(d); return "<li" + (d === hj ? ' class="hj"' : "") + "><span>" + DIAS[d][0].toUpperCase() + DIAS[d].slice(1) + "</span><span>" + (w ? fmt(w.a) + " às " + fmt(w.b) : "Fechado") + "</span></li>"; }).join("") + "</ul>",
+    pagto: () => '<div class="pays">' + CONFIG.pagamentos.map((p) => '<span class="pay">' + esc(p) + "</span>").join("") + "</div><p>Escolha a forma de pagamento ao confirmar o pedido no WhatsApp.</p>",
+    end: () => (CONFIG.endereco ? "<p style=\"font-size:20px;color:var(--text)\">" + esc(CONFIG.endereco) + "</p>" + (CONFIG.mapa ? '<p><a class="btn alt" target="_blank" rel="noopener" href="' + esc(CONFIG.mapa) + '">Ver no mapa</a></p>' : "") : "<p>Nosso endereço estará aqui em breve.</p>") + "<p>" + esc(CONFIG.entrega) + "</p>"
+  };
+  document.getElementById("painel").innerHTML = abas[t]();
+  document.querySelectorAll(".itabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === t));
+}
+document.querySelector(".itabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) aba(b.dataset.t); });
+aba("horario");
+document.getElementById("ig").innerHTML = 'Siga no Instagram: <a style="color:var(--goldtext)" target="_blank" rel="noopener" href="https://instagram.com/' + esc(CONFIG.instagram) + '">@' + esc(CONFIG.instagram) + "</a>";
+document.getElementById("rodape").textContent = "© " + new Date().getFullYear() + " " + CONFIG.nome + ". Feito à mão.";
+
+const els = document.querySelectorAll(".hero > *, h2, .sub, .about, .steps > div, .info > div");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  els.forEach((el) => { el.classList.add("rv"); io.observe(el); });
+}
+</script>
+</body>
+</html>
+
