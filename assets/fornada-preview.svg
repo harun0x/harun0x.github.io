@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<title>Fornada | Cardápio</title>
+<desc>Cardápio online da Fornada — doces, cafés e lanches artesanais.</desc>
+<rect width="1200" height="630" fill="#3A1016"/>
+<rect x="34" y="34" width="1132" height="562" rx="30" fill="#F7F1E6" stroke="#C9A45C" stroke-width="2"/>
+<path d="M190 548V240a410 410 0 0 1 820 0v308" fill="none" stroke="#C9A45C" stroke-width="2" opacity=".45"/>
+<path d="M255 548V260a345 345 0 0 1 690 0v288" fill="none" stroke="#C9A45C" stroke-width="1.2" opacity=".55"/>
+<g transform="translate(545 76) scale(.52)">
+<path d="M30 230V100a70 70 0 0 1 140 0v130Z" fill="none" stroke="#C9A45C" stroke-width="3"/>
+<path d="M41 219V100a59 59 0 0 1 118 0v119Z" fill="none" stroke="#C9A45C" stroke-width="1.2"/>
+<g fill="#C9A45C"><rect x="98.5" y="80" width="3" height="125"/><ellipse cx="100" cy="70" rx="7" ry="17"/><ellipse cx="86" cy="100" rx="7" ry="17" transform="rotate(-38 86 100)"/><ellipse cx="114" cy="100" rx="7" ry="17" transform="rotate(38 114 100)"/><ellipse cx="86" cy="123" rx="7" ry="17" transform="rotate(-38 86 123)"/><ellipse cx="114" cy="123" rx="7" ry="17" transform="rotate(38 114 123)"/><ellipse cx="86" cy="146" rx="7" ry="17" transform="rotate(-38 86 146)"/><ellipse cx="114" cy="146" rx="7" ry="17" transform="rotate(38 114 146)"/></g>
+</g>
+<text x="600" y="300" text-anchor="middle" fill="#3A1016" font-family="Georgia,serif" font-size="76" font-weight="700" letter-spacing="12">FORNADA</text>
+<text x="600" y="370" text-anchor="middle" fill="#7A5A22" font-family="Arial,sans-serif" font-size="23" letter-spacing="4">CARDÁPIO ONLINE</text>
+<text x="600" y="438" text-anchor="middle" fill="#6B4A4A" font-family="Georgia,serif" font-size="28">Feito à mão, do nosso forno para a sua mesa.</text>
+<text x="600" y="505" text-anchor="middle" fill="#3A1016" font-family="Arial,sans-serif" font-size="19" letter-spacing="2">DOCES  •  CAFÉS  •  LANCHES  •  PEDIDOS PELO WHATSAPP</text>
+</svg>
